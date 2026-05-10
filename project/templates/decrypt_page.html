@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Enter Secret Key</title>
+
+    <style>
+
+      
+        body{
+
+    background-image:url('/static/bg.jpg');
+
+    background-size:cover;
+
+    background-position:center;
+
+    background-repeat:no-repeat;
+
+    background-attachment:fixed;
+
+    min-height:100vh;
+
+    color:black;
+}
+        .box {
+            background: white;
+            padding: 20px;
+            width: 400px;
+            margin: auto;
+            border-radius: 10px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        input, textarea, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+        }
+
+        textarea {
+            resize: none;
+        }
+
+        button {
+            background: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h2>🔐 Encrypted Image</h2>
+
+    <img src="{{ url_for('static', filename='output.png') }}" width="300" alt="Encrypted Image">
+
+    <form action="/decrypt" method="post">
+        <!-- use number if key is numeric -->
+        <input type="number" name="key" placeholder="Enter Secret Key" required>
+
+        <button type="submit">Decrypt Message</button>
+    </form>
+
+</div>
+
+</body>
+</html>

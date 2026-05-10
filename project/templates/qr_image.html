@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Secure Image Access</title>
+
+    <style>
+        body{
+
+    background-image:url('/static/bg.jpg');
+
+    background-size:cover;
+
+    background-position:center;
+
+    background-repeat:no-repeat;
+
+    background-attachment:fixed;
+
+    min-height:100vh;
+
+    color:black;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+}
+
+/* Main Box */
+
+.box{
+
+    background:white;
+
+    padding:30px;
+
+    width:400px;
+
+    border-radius:15px;
+
+    text-align:center;
+
+    color: black;
+}
+
+h2{
+
+    margin-bottom:20px;
+
+    text-align:center;
+}
+
+/* Image */
+
+img {
+
+    border: 2px solid #333;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    width:400px;
+}
+
+/* Text */
+
+p {
+
+    margin-top: 100px;
+
+    font-weight: bold;
+}
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h2>
+        🔐 Secure Image
+    </h2>
+
+    <img
+        src="{{ url_for('static', filename='output.png') }}" 
+        width="300"
+        onclick="tapImage()"
+        alt="Encrypted Image">
+
+    <p id="info"></p>
+
+</div>
+
+<script>
+    let taps = 0;
+
+    let required = Number("{{ tap_count }}");
+
+    function tapImage() {
+
+        taps++;
+
+        document.getElementById("info").innerText =
+            "dora";
+
+        if (taps === required) {
+
+            window.location.href = "/qr-decrypt";
+
+        }
+    }
+</script>
+</body>
+</html>

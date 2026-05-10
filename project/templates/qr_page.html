@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>QR Decryption</title>
+
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body{
+
+    background-image:url('/static/bg.jpg');
+
+    background-size:cover;
+
+    background-position:center;
+
+    background-repeat:no-repeat;
+
+    background-attachment:fixed;
+
+    min-height:100vh;
+
+    color:black;
+}
+
+        .box {
+            background: white;
+            padding: 25px;
+            width: 380px;
+            margin: auto;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 15px;
+        }
+
+        img {
+            width: 300px;
+            margin: 15px 0;
+            border: 2px solid #333;
+            border-radius: 5px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+            text-align: left;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+        }
+
+        input {
+            font-size: 14px;
+        }
+
+        button {
+            background: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 15px;
+            transition: opacity 0.2s ease;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .note {
+            font-size: 13px;
+            color: #555;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h2>🔐 Decrypt Hidden Message</h2>
+
+    <!-- Encrypted Image -->
+    <img
+        src="{{ url_for('static', filename='output.png') }}"
+        alt="Encrypted Image">
+
+    <p class="note">
+        Enter the secret key to reveal the hidden message
+    </p>
+
+    <!-- Secret Key Input -->
+    <form action="/decrypt" method="post">
+
+        <label for="key">Enter Secret Key</label>
+        <input
+            type="number"
+            name="key"
+            id="key"
+            placeholder="Enter decryption key"
+            min="0"
+            required>
+
+        <button type="submit">Decrypt Message</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

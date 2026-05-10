@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>QR Code</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+
+        body{
+
+            display:flex;
+
+            justify-content:center;
+
+            align-items:center;
+
+            min-height:100vh;
+
+            color:black;
+        }
+
+        .box{
+
+            background:white;
+
+            padding:30px;
+
+            border-radius:15px;
+
+            text-align:center;
+
+            width:400px;
+        }
+
+        img{
+
+            width:250px;
+
+            margin-top:20px;
+        }
+
+        .download-btn{
+
+            display:inline-block;
+
+            margin-top:25px;
+
+            padding:12px 25px;
+
+            background:green;
+
+            color:white;
+
+            text-decoration:none;
+
+            border-radius:8px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="box">
+
+        <h2>
+            Generated Secure QR
+        </h2>
+
+        <img src="{{ url_for('static',
+                 filename='secure_qr.png') }}">
+
+        <br>
+
+        <!-- Download Button -->
+
+        <a
+        href="{{ url_for('static',
+        filename='secure_qr.png') }}"
+
+        download="secure_qr.png"
+
+        class="download-btn">
+
+            Download QR
+
+        </a>
+
+    </div>
+
+</body>
+
+</html>

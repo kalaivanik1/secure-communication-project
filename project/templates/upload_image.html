@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Upload Image</title>
+
+    <style>
+ body{
+
+    background-image:url('/static/bg.jpg');
+
+    background-size:cover;
+
+    background-position:center;
+
+    background-repeat:no-repeat;
+
+    background-attachment:fixed;
+
+    min-height:100vh;
+
+    color:black;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+}
+
+.box {
+
+    background: white;
+
+    padding: 30px;
+
+    width: 450px;
+
+    border-radius: 10px;
+
+    text-align: center;
+}
+
+.box {
+            background: white;
+            padding: 20px;
+            width: 400px;
+            margin: auto;
+            border-radius: 10px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        input, textarea, button {
+            width: 95%;
+            padding: 10px;
+            margin-top: 8px;
+        }
+
+        textarea {
+            resize: center;
+        }
+
+        button {
+            background: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h2>📷 Upload Image</h2>
+
+    <form action="/upload-image" method="post" enctype="multipart/form-data">
+
+        <input type="file" name="image" accept="image/*" required>
+
+        <!-- ✅ TAP COUNT -->
+        <input
+            type="number"
+            name="tap_count"
+            min="1"
+            max="20"
+            placeholder="Number of taps to unlock"
+            required>
+
+        <button type="submit">Upload & Hide Message</button>
+    </form>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Text Encryption</title>
+    
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body{
+
+    background-image:url('/static/bg.jpg');
+
+    background-size:cover;
+
+    background-position:center;
+
+    background-repeat:no-repeat;
+
+    background-attachment:fixed;
+
+    min-height:100vh;
+
+    color:black;
+}
+        .box {
+            background: white;
+            padding: 20px;
+            width: 400px;
+            margin: auto;
+            border-radius: 10px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        input, textarea, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+        }
+
+        textarea {
+            resize: none;
+        }
+
+        button {
+            background: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>🔐 Module 1: Text Encryption</h2>
+
+    <!-- ENCRYPT FORM -->
+    <form action="/encrypt" method="post">
+
+        <label for="message">Enter Message</label>
+        <textarea
+            name="message"
+            id="message"
+            rows="4"
+            placeholder="Type your secret message here..."
+            required></textarea>
+
+        <label for="key">Enter Key (Shift Value)</label>
+        <input
+            type="number"
+            name="key"
+            id="key"
+            placeholder="Enter numeric key"
+            required>
+
+        <button type="submit">
+            Encrypt & Continue
+        </button>
+
+    </form>
+</div>
+
+</body>
+</html>

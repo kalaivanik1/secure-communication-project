@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Encrypted Image</title>
+
+
+    <style>
+ body{
+
+    background-image:url('/static/bg.jpg');
+
+    background-size:cover;
+
+    background-position:center;
+
+    background-repeat:no-repeat;
+
+    background-attachment:fixed;
+
+    min-height:100vh;
+
+    color:black;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+}
+        .box {
+            background: white;
+            padding: 25px;
+            width: 380px;
+            margin: auto;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 15px;
+        }
+
+        img {
+            width: 300px;
+            margin: 15px 0;
+            border: 2px solid #333;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 15px;
+            background: #333;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h2>🔐 Encrypted Image</h2>
+
+    <!-- Encrypted Image -->
+    <img src="{{ url_for('static', filename='output.png') }}" alt="Encrypted Image">
+
+    <!-- Hide in QR -->
+    <form action="/generate-qr" method="post">
+        <button type="submit">Hide This Image in QR</button>
+    </form>
+
+</div>
+
+</body>
+</html>
